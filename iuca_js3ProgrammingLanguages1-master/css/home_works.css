@@ -1,0 +1,129 @@
+/* homework.css — УЛУЧШЕННЫЕ HW */
+
+/* === 1. GMAIL ФОРМА === */
+.gmail_block {
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  padding: 100px 0;
+  text-align: center;
+}
+
+.inner_gmail_block {
+  max-width: 500px;
+  margin: 50px auto;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 165, 0, 0.4);
+  border-radius: 25px;
+  padding: 2.5rem;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.form_gmail input {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  transition: all 0.3s;
+}
+
+.form_gmail input:focus {
+  outline: none;
+  border-color: #ff8c00;
+  box-shadow: 0 0 15px rgba(255, 140, 0, 0.5);
+}
+
+.form_gmail button {
+  background: linear-gradient(45deg, #ff8c00, #f83600);
+  color: white;
+  font-weight: bold;
+  padding: 1rem;
+  border-radius: 50px;
+  margin-top: 1rem;
+  transition: all 0.3s;
+}
+
+.form_gmail button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(248, 54, 0, 0.4);
+}
+
+/* === 2. ШАР === */
+.move_block {
+  background: #0f0c29;
+  padding: 100px 0;
+  text-align: center;
+}
+
+.parent_block {
+  width: 500px;
+  height: 500px;
+  margin: 0 auto;
+  position: relative;
+  border: 3px dashed rgba(255, 165, 0, 0.6);
+  border-radius: 25px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.child_block {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  background: radial-gradient(circle at 30% 30%, #ff9a9e, #fad0c4, #a18cd1);
+  border-radius: 50%;
+  box-shadow: 
+    0 0 20px #fad0c4,
+    0 0 40px #a18cd1,
+    0 0 60px #ff9a9e;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 20px #fad0c4, 0 0 40px #a18cd1, 0 0 60px #ff9a9e; }
+  50% { box-shadow: 0 0 30px #fad0c4, 0 0 60px #a18cd1, 0 0 90px #ff9a9e; }
+}
+
+/* === 3. СЕКУНДОМЕР === */
+.stopwatch {
+  background: linear-gradient(135deg, #1e1b4b, #0f0c29);
+  padding: 100px 0;
+  text-align: center;
+}
+
+.time {
+  font-family: 'Courier New', monospace;
+  font-size: 5rem;
+  font-weight: bold;
+  color: #00ff88;
+  text-shadow: 0 0 20px #00ff88, 0 0 40px #00ff88;
+  letter-spacing: 5px;
+  margin: 2rem 0;
+}
+
+.time_buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.time_buttons .btn {
+  background: rgba(0, 255, 136, 0.2);
+  border: 2px solid #00ff88;
+  color: #00ff88;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-weight: bold;
+  transition: all 0.3s;
+  min-width: 120px;
+}
+
+.time_buttons .btn:hover {
+  background: #00ff88;
+  color: #000;
+  box-shadow: 0 0 20px #00ff88;
+  transform: translateY(-3px);
+}

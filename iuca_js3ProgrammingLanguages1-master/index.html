@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JavaScript — легко и просто!</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:Arial; background:#0f0c29; color:#fff; line-height:1.6; }
+    .container { max-width:1200px; margin:0 auto; padding:0 1rem; }
+    h1, h2 { text-align:center; margin:2rem 0; color:#ff8c00; }
+    .btn { padding:0.8rem 1.5rem; background:#ff8c00; color:#fff; border:none; border-radius:50px; cursor:pointer; font-weight:bold; }
+    .btn:hover { background:#e67e00; }
+
+    /* ТВОИ СТИЛИ (не трогаю) */
+    .gmail_block, .move_block, .stopwatch { padding:80px 0; text-align:center; }
+    .inner_gmail_block { max-width:500px; margin:50px auto; background:rgba(255,255,255,0.1); padding:2rem; border-radius:20px; }
+    .parent_block { width:500px; height:500px; margin:0 auto; position:relative; border:3px dashed #ff8c00; border-radius:20px; overflow:hidden; }
+    .child_block { position:absolute; width:50px; height:50px; background:red; border-radius:50%; }
+    .time { font-size:4rem; color:#0f0; }
+
+    /* ПОРТФОЛИО */
+    .portfolio_block { padding:100px 0; text-align:center; background:#141e30; }
+    .portfolio_grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem; margin:2rem 0; }
+    .card { background:rgba(255,255,255,0.1); padding:1.5rem; border-radius:15px; backdrop-filter:blur(5px); }
+    .card h3 { color:#ff8c00; }
+
+    /* MODAL */
+    .modal { display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.8); justify-content:center; align-items:center; }
+    .modal_content { background:#fff; color:#000; padding:2rem; border-radius:15px; max-width:600px; position:relative; }
+    .modal_close { position:absolute; top:10px; right:15px; font-size:2rem; cursor:pointer; color:#aaa; }
+    .modal_close:hover { color:#f00; }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header style="padding:2rem 0; text-align:center;">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+      <h2>JavaScript</h2>
+      <nav style="display:flex; gap:1rem;">
+        <a href="#gmail" style="color:#fff;">Home Works</a>
+        <a href="#lessons" style="color:#fff;">Lessons</a>
+        <a href="#portfolio" style="color:#ff8c00; font-weight:bold;">Send HW</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ТВОИ БЛОКИ (без изменений) -->
+  <section class="gmail_block" id="gmail">
+    <div class="container">
+      <h2>Проверка Gmail</h2>
+      <div class="inner_gmail_block">
+        <input id="gmail_input" type="text" placeholder="example@gmail.com" style="width:100%; padding:1rem; margin:1rem 0; border-radius:50px; border:none;">
+        <button id="gmail_button" class="btn">Проверить</button>
+        <p id="gmail_result" style="margin-top:1rem; font-weight:bold;">—</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="move_block">
+    <div class="container">
+      <h2>Движение шара</h2>
+      <div class="parent_block">
+        <div class="child_block"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stopwatch">
+    <div class="container">
+      <h2>Секундомер</h2>
+      <div class="time">
+        <span id="minutesS">00</span>:<span id="secondsS">00</span>.<span id="ml-secondsS">00</span>
+      </div>
+      <div style="display:flex; justify-content:center; gap:1rem; margin-top:1rem;">
+        <button id="start" class="btn">Старт</button>
+        <button id="stop" class="btn">Стоп</button>
+        <button id="reset" class="btn">Сброс</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПОРТФОЛИО -->
+  <section class="portfolio_block" id="portfolio">
+    <div class="container">
+      <h2>Портфолио</h2>
+      <div class="portfolio_grid">
+        <div class="card"><h3>Gmail Валидация</h3><p>RegExp + форма</p></div>
+        <div class="card"><h3>Шар по периметру</h3><p>requestAnimationFrame</p></div>
+        <div class="card"><h3>Секундомер</h3><p>0.01с точность</p></div>
+      </div>
+      <button onclick="document.getElementById('resumeModal').style.display='flex'" class="btn">
+        Открыть резюме
+      </button>
+    </div>
+  </section>
+
+</div>
+
+<!-- MODAL РЕЗЮМЕ -->
+<div id="resumeModal" class="modal">
+  <div class="modal_content">
+    <span class="modal_close" onclick="this.parentElement.parentElement.style.display='none'">x</span>
+    <h2>Dzholdosheva Nuraiym</h2>
+    <p><strong>Junior Frontend</strong></p>
+    <p>Изучаю JS, выполняю домашки, делаю интерактив.</p>
+    <p><strong>Навыки:</strong> HTML, CSS, JS, RegExp, Git</p>
+    <p style="font-style:italic; color:#888;">Дорабатывается в пятницу...</p>
+  </div>
+</div>
+
+<!-- ТВОЙ JS (без изменений) -->
+<script>
+  const input = document.getElementById('gmail_input');
+  const button = document.getElementById('gmail_button');
+  const result = document.getElementById('gmail_result');
+  const gmailRegExp = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+
+  button.addEventListener('click', ()=>{
+      const value = input.value.trim();
+      if (gmailRegExp.test(value)){
+          result.textContent = 'Почта верна';
+          result.style.color = 'green';
+      }else{
+           result.textContent = 'Почта не верна';
+           result.style.color = 'red';
+      }
+  });
+
+  const parentBlock = document.querySelector('.parent_block')
+  const childBlock = document.querySelector('.child_block')
+  let x = 0, y = 0, directionX = 1, directionY = 0, speed = 3;
+
+  function move(){
+      const maxWidth = parentBlock.offsetWidth - childBlock.offsetWidth
+      const maxHeight = parentBlock.offsetHeight - childBlock.offsetHeight
+      x += directionX * speed
+      y += directionY * speed
+      childBlock.style.left = x + 'px'
+      childBlock.style.top = y + 'px'
+
+      if (x > maxWidth && directionX === 1){ directionX = 0; directionY = 1; }
+      else if (y >= maxHeight && directionY === 1){ directionX = -1; directionY = 0; }
+      else if (x <= 0 && directionX === -1){ directionX = 0; directionY = -1; }
+      else if (y <= 0 && directionY === -1){ directionX = 1; directionY = 0; }
+      setTimeout(move, 10)
+  }
+  move()
+
+  let milliseconds = 0, intervalId, running = false;
+  function updateTimer() {
+      milliseconds++;
+      const minutes = Math.floor(milliseconds / 6000);
+      const seconds = Math.floor((milliseconds % 6000) / 100);
+      const tenths = milliseconds % 100;
+      document.getElementById('minutesS').innerText = minutes.toString().padStart(2, '0');
+      document.getElementById('secondsS').innerText = seconds.toString().padStart(2, '0');
+      document.getElementById('ml-secondsS').innerText = tenths.toString().padStart(2, '0');
+  }
+  function resetTimer() {
+      milliseconds = 0;
+      document.getElementById('minutesS').innerText = '00';
+      document.getElementById('secondsS').innerText = '00';
+      document.getElementById('ml-secondsS').innerText = '00';
+      if (running) { clearInterval(intervalId); running = false; }
+  }
+  document.getElementById('start').addEventListener('click', () => { if (!running) { intervalId = setInterval(updateTimer, 10); running = true; } });
+  document.getElementById('stop').addEventListener('click', () => { if (running) { clearInterval(intervalId); running = false; } });
+  document.getElementById('reset').addEventListener('click', resetTimer);
+</script>
+
+</body>
+</html>
